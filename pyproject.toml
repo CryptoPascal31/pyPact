@@ -1,0 +1,22 @@
+[project]
+name = "pypact"
+version = "0.1.1"
+description = "A pure Kadena/Pact client implementation in Python"
+readme = "README.md"
+authors = [
+    { name = "Pascal", email = "95504829+CryptoPascal31@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.12.15",
+    "aiolimiter>=1.2.1",
+    "fastjsonschema>=2.21.2",
+    "hexbytes>=1.3.1",
+    "pycryptodome>=3.23.0",
+    "pyyaml>=6.0.2",
+    "simplejson>=3.20.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.11,<0.9.0"]
+build-backend = "uv_build"

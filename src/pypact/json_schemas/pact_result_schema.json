@@ -1,0 +1,33 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#.",
+    "$id": "pact_result",
+    "title": "Kadena Pact Result",
+    "type": "object",
+    "properties": {
+                   "reqKey": {"type": "string", "pattern": "^(\\w|-){43}$"},
+                   "txId":   {"type": ["integer", "null"]},
+                   "gas":    {"type": "integer"},
+                   "logs":   {"type": ["string", "null"], "pattern": "^(\\w|-){43}$"},
+                   "result": {"anyOf": [
+					                    {"type": "object",
+				                         "properties": {"status": {"const": "success"}},
+										 "required": ["status", "data"]
+										},
+										{"type": "object",
+				                         "properties": {"status": {"const": "failure"},
+										                "error":  {"$ref": "pact_error_schema.json"}},
+										 "required": ["status", "error"]
+										}
+				                       ]
+										
+		                      },
+				   "events": {"type":"array", "items": {"$ref": "pact_event_schema.json"}},
+				   "continuation": {"anyOf": [
+                                              {"type": "null"},
+                                              {"$ref": "pact_continuation_schema.json"}
+				                             ]
+	                                }
+				   
+                   },
+    "required": ["reqKey", "gas", "logs","result", "continuation"]
+}

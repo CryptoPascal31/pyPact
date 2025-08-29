@@ -1,0 +1,19 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#.",
+    "$id": "pact_event",
+    "title": "Kadena Pact Event",
+    "type": "object",
+    "properties": {
+                   "moduleHash": {"type": "string", "pattern": "^(\\w|-){43}$"},
+                   "name":{"type": "string"},
+				   "params":{"type":"array"},
+				   "module":{"anyOf":[ {"type": "string"},
+				                      {"type":"object",
+									   "properties":{"namespace":{"anyOf":[{"type":"string"},{"type":"null"}]},
+									                 "name":{"type": "string"}},
+									   "required": ["namespace", "name"]
+				                      }
+									]}
+                   },
+    "required": ["module", "moduleHash", "name","params"]
+}

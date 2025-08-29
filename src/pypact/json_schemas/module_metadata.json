@@ -1,0 +1,15 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#.",
+	"$id": "module_meta",
+    "title": "Kadena Module Metadata",
+    "type": "object",
+    "properties":{"hash": {"type":"string", "length":43},
+	              "blessed": {"type":"array", "items": {"type":"string", "minItems":0, "length":43}},
+	              "keyset": {"type":"string"},
+				  "code": {"type":"string"},
+				  "name": {"type":"string"},
+				  "interfaces": {"type":"array", "items": {"type":"string", "minItems":0}}
+                 },
+	"required":[ "code", "name"]
+
+}

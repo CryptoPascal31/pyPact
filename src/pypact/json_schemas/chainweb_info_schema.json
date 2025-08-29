@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#.",
+  "$id": "chainweb_info",
+	"title": "ChainWeb Info",
+
+  "type": "object",
+  "properties":{"nodeNumberOfChains": {"type":"integer"},
+	              "nodeApiVersion": {"type":"string"},
+				        "nodeVersion": {"type":"string"},
+                "nodeChains": {"type":"array", "items": {"type":"string", "minItems":1,  "pattern":"^[0-9]+$"}}
+               },
+	"required":["nodeNumberOfChains", "nodeApiVersion","nodeVersion","nodeChains"]
+
+}

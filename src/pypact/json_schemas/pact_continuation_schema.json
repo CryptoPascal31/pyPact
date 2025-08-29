@@ -1,0 +1,36 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#.",
+    "$id": "pact_continuation",
+    "title": "Kadena Pact Continuation",
+    "type": ["object","null"],
+    "properties": {
+                   "executed":        {"type": ["boolean", "null"]},
+				   "pactId":          {"type": "string", "pattern": "^(\\w|-){43}$"},
+				   "step":            {"type": "integer"},
+				   "stepCount":       {"type": "integer"},
+				   "stepHasRollback": {"type": "boolean"},
+				   "continuation":    {"type": "object",
+				                       "properties": {"args":{"type":"array"},
+                                                      "def":{"type":"string"}
+                                                     },
+                                       "required": ["args", "def"]
+                                      },
+	               "yield":           {"anyOf": [
+                                                 {"type": "null"},
+                                                 {"type": "object",
+				                                  "properties": {"source": {"type":"string"},
+									                             "provenance":{"type":"object",
+                                                                               "properties": {"targetChainId":{"type":"string"},
+                                                                                              "moduleHash":{"type":"string"}
+										            										   },
+										            				            "required": ["targetChainId", "moduleHash"]
+										            						   }
+										           			 },
+								                  "required": ["data"]
+									             }]
+							         }
+
+				   },
+
+    "required": ["pactId", "step","stepCount","stepHasRollback", "continuation"]
+}
